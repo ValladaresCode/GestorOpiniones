@@ -15,8 +15,7 @@ const postSchema = new mongoose.Schema(
       required: true,
     },
     authorId: {
-      type: String, // viene del token (.NET)
-      required: true,
+      type: String
     },
   },
   { 

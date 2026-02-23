@@ -10,11 +10,7 @@ const commentSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Post",
       required: true,
-    },
-    authorId: {
-      type: String, // viene del token
-      required: true,
-    },
+    }
   },
   { 
     timestamps: true, 

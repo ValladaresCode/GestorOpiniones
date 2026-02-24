@@ -15,31 +15,26 @@ export const createComment = async (req, res) => {
 export const updateComment = async (req, res) => {
   const comment = await Comment.findById(req.params.id);
 
-  if (!comment) return res.status(404).json({ message: "No existe" });
-
-  if (comment.user.toString() !== req.user.id) {
-    return res.status(403).json({ message: "No autorizado" });
+  if (!comment) {
+    return res.status(404).json({ message: "No existe" });
   }
 
-  comment.text = req.body.text || comment.text;
+  comment.content = req.body.content || comment.content;
 
   await comment.save();
 
-  res.json({ message: "Comentario actualizado" });
+  res.json({ message: "Comentario actualizado", comment });
 };
 
 // Eliminar
 export const deleteComment = async (req, res) => {
   const comment = await Comment.findById(req.params.id);
 
-  if (!comment) return res.status(404).json({ message: "No existe" });
-
-  if (comment.user.toString() !== req.user.id) {
-    return res.status(403).json({ message: "No autorizado" });
+  if (!comment) {
+    return res.status(404).json({ message: "No existe" });
   }
 
   await comment.deleteOne();
 
   res.json({ message: "Comentario eliminado" });
 };
-
